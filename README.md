@@ -1,85 +1,97 @@
 # Hitlist
 
-音楽配信アプリのような画面で osu!（standard）の譜面を探せる、Windows 向けのデスクトップアプリです。
+**English** | [日本語](README.ja.md)
 
-- 試聴しながら新着や好みに合う譜面を探す
-- 配置・曲調・難易度でミックス（プレイリスト）を自動生成
-- 得意・苦手に合わせた練習用のミックス
-- フレンドとの比較・共有、マルチ用の譜面選び
-- osu!（stable / lazer）へのワンクリックの取り込み
+A desktop app for finding osu! (standard) maps the way you find songs in a music streaming app. Windows only.
+
+![Hitlist demo](media/demo.gif)
+
+- Browse new maps and mixes while listening to previews
+- Mixes built from patterns, sound and difficulty — for you, from what you like
+- Practice mixes that match your strengths and weaknesses
+- Compare with friends, share maps, and pick maps for multiplayer rooms
+- Add any map to osu! (stable / lazer) in one click
 
 > [!NOTE]
-> 非公式のファンメイドアプリです。osu! および ppy Pty Ltd とは関係ありません。
+> Hitlist is an unofficial fan-made app. It is not affiliated with osu! or ppy Pty Ltd.
 
-## 動作環境
+| Home | Map page |
+| --- | --- |
+| ![Home](media/home.png) | ![Map page](media/map.png) |
+| **Mix** | **Search** |
+| ![Mix](media/mix.png) | ![Search](media/search.png) |
 
-- Windows 10 / 11（64 bit）
-- osu! stable または lazer（譜面の取り込みに使用）
-- [tosu](https://github.com/tosuapp/tosu)（任意。プレイの記録に使用）
+## Requirements
 
-## インストール
+- Windows 10 / 11 (64-bit)
+- osu! stable or lazer (to add maps)
+- [tosu](https://github.com/tosuapp/tosu) (optional, for play tracking)
 
-1. [Releases](https://github.com/samonmcsr/hitlist/releases/latest) から `Hitlist-<version>-win-x64.exe` をダウンロード
-2. ダウンロードした exe を実行
+## Install
 
-インストール先は `%LOCALAPPDATA%\Programs\Hitlist` です（管理者権限は不要）。デスクトップとスタートメニューにショートカットが作成され、起動するとブラウザで Hitlist が開きます。
+1. Download `Hitlist-<version>-win-x64.exe` from [Releases](https://github.com/samonmcsr/hitlist/releases/latest)
+2. Run it
+
+Hitlist installs to `%LOCALAPPDATA%\Programs\Hitlist` (no admin rights needed), adds shortcuts to the desktop and Start menu, and opens in your browser.
 
 > [!TIP]
-> コード署名をしていないため、初回は Windows SmartScreen の警告が出ます。「詳細情報」→「実行」で起動できます。
+> The installer isn't code-signed, so Windows SmartScreen will warn you the first time. Click **More info** → **Run anyway**.
 
-### 更新
+### Updates
 
-新しい版は GitHub Releases から自動でダウンロードされ、次回の起動時に適用されます。設定やデータは引き継がれます。
+New versions are downloaded from GitHub Releases automatically and applied the next time you start Hitlist. Your settings and data are kept.
 
-### アンインストール
+### Uninstall
 
-Windows の「設定」→「アプリ」→「Hitlist」からアンインストールできます。保存したデータを残すかどうかを選べます。
+Settings → Apps → Hitlist → Uninstall. You can choose whether to keep your data.
 
-## osu! アカウントとの連携
+## Connecting your osu! account
 
-連携しなくても、検索・試聴・pp の表示は使えます。ミックス・おすすめ・フレンド・共有を使うには、osu! の OAuth アプリケーションを作成して連携します。
+Search, previews and pp work without an account. Mixes, recommendations, friends and sharing need an osu! OAuth application:
 
-1. Hitlist の設定 →「つなぐ」→「osu! の設定を開く」
-2. osu! のアカウント設定の「OAuth」で新しいアプリケーションを作成し、Hitlist に表示されている名前と Application Callback URL を入力
-3. 発行された Client ID と Client Secret を Hitlist に入力し、「つないでログイン」
+1. In Hitlist, open Settings → **Connect** → **Open osu! settings**
+2. Under **OAuth** in your osu! account settings, create a new application with the name and Application Callback URL shown in Hitlist
+3. Paste the Client ID and Client Secret into Hitlist and click **Connect and log in**
 
-キーは `data\config.json` にのみ保存され、osu! 以外には送信されません。
+Your keys are stored only in `data\config.json` on your PC and are sent nowhere but osu!.
 
 > [!IMPORTANT]
-> osu! の API の仕様上、PM（フレンドへの共有）を使うには自分で作成したキーが必要です。
+> osu!'s API only lets you send and read PMs (used for sharing with friends) with an application you created yourself.
 
-## 主な機能
+## Features
 
-| 機能 | 内容 |
+| Feature | What it does |
 | --- | --- |
-| ホーム | 自分の難易度の新着、配置・曲調別のミックス、Daily Mix |
-| 検索 | キーワード、タイプ（ジャンプ・連打・ハイブリッド）、札（テック・交互・エイムスロップなど）、★、BPM、長さ、ジャンル、言語で絞り込み。「もしかして」に対応 |
-| 似た配置 | 音取り・オブジェクトの分布・サークルとスライダーの使い分け・スライダーの形などから、配置の近い譜面を検索 |
-| マッパー | 作風の分析、似た作風のマッパー、「○○ っぽい」譜面のミックス |
-| 練習 | pp を伸ばすミックス、弱点ミックス、ウォームアップ、譜面ごとの予報（FC の見込み・崩れそうな区間） |
-| プレイの記録 | tosu からプレイを記録し、得意・苦手の分析や年間・月間のまとめを表示 |
-| フレンド | 得意な配置・好きなアーティストの表示、2 人用のミックス、譜面・リストの共有（osu! の PM 経由） |
-| マルチ | 部屋の全員に合う譜面の選出、`!mp` コマンドのコピー |
+| Home | New maps at your level, mixes by pattern and sound, Daily Mixes |
+| Search | Keywords, type (jump / stream / hybrid), tags (tech, alt, aim slop…), ★, BPM, length, genre, language. Suggests what you probably meant |
+| Similar patterns | Finds maps with similar rhythm, object spacing, slider use and shapes |
+| Mappers | Mapping style analysis, mappers with a similar style, maps that feel like a given mapper |
+| Practice | pp mixes, weakness mixes, warmups, and a forecast for each map (FC chance, likely chokes) |
+| Play tracking | Records plays through tosu for strength/weakness analysis and yearly/monthly recaps |
+| Friends | Their strong patterns and favorite artists, two-player mixes, and sharing maps and lists via osu! PM |
+| Multi | Maps that fit everyone in the room, `!mp` commands ready to copy |
 
-## データの保存と通信
+The app is available in English and Japanese (Settings → Language).
 
-- 譜面ファイルや解析結果は `%LOCALAPPDATA%\Programs\Hitlist\data` に保存されます
-- 保存容量には上限があり（初期値 1 GB、設定で変更可能）、上限を超えると古い譜面ファイルから削除されます
-- お気に入りやプレイリストはブラウザのローカルストレージに保存されます
-- 通信先は osu! API、譜面ファイルの取得元（osu.ppy.sh、osu.direct などのミラー）、試聴音声（b.ppy.sh）、GitHub（更新の確認）のみです
+## Data and network
 
-## トラブルシューティング
+- Map files and analysis results are stored in `%LOCALAPPDATA%\Programs\Hitlist\data`
+- Storage has a limit (1 GB by default, adjustable); the oldest map files are removed first when it's full
+- Likes and playlists are stored in your browser's local storage
+- Hitlist only talks to the osu! API, map file sources (osu.ppy.sh and mirrors such as osu.direct), preview audio (b.ppy.sh) and GitHub (update checks)
 
-| 症状 | 対処 |
+## Troubleshooting
+
+| Problem | Fix |
 | --- | --- |
-| 共有した譜面が相手の Hitlist に表示されない | 相手も Hitlist で osu! にログインしている必要があります。反映まで 1 分ほどかかります |
-| pp が公式の値と異なる | pp は [rosu-pp](https://github.com/MaxOhn/rosu-pp) による計算値です。公式の計算式の更新直後は差が出ることがあります |
-| 起動しない・動作が止まる | `%LOCALAPPDATA%\Programs\Hitlist\data\error.log` にエラーが記録されます |
+| A shared map doesn't show up in my friend's Hitlist | They also need to be logged in to osu! in Hitlist. It can take about a minute |
+| pp differs from the official value | pp is calculated with [rosu-pp](https://github.com/MaxOhn/rosu-pp) and can differ right after an official pp update |
+| Hitlist won't start or stops working | Errors are logged to `%LOCALAPPDATA%\Programs\Hitlist\data\error.log` |
 
-## 変更履歴
+## Changelog
 
-[CHANGELOG.md](CHANGELOG.md) を参照してください。アプリ内でも設定 →「更新の記録」から確認できます。
+See [CHANGELOG.md](CHANGELOG.md), or Settings → **Changelog** in the app.
 
-## 使用しているライブラリ
+## Built with
 
-Node.js、Express、React、rosu-pp-js、Lucide。各ライセンスはインストール先の `LICENSES.txt` に記載しています。
+Node.js, Express, React, rosu-pp-js, Lucide. Licenses are listed in `LICENSES.txt` in the install folder.

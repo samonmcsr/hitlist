@@ -1,136 +1,163 @@
 # Changelog
 
-このプロジェクトの主な変更点です。形式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に準じています。
+**English** | [日本語](CHANGELOG.ja.md)
+
+Notable changes to Hitlist. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [0.6.0] - 2026-11-29
+
+### Added
+
+- English support (Settings → Language; defaults to your browser's language)
+- Getting started for new users: pick songs you like and your usual ★, and your mixes are ready right away
+- A page to open and view lists sent by friends
+- osu!-style hit feedback when you play, like or add a map to osu!
+
+### Changed
+
+- Popups and menus are now solid surfaces with shadows instead of frosted glass
+- Mixes show a placeholder track list while loading, and mixes you've opened appear instantly
+- The MOD picker in My level is now grouped tiles
+- Received lists now just open; save them to a playlist from the opened page
+- Hover hints use app-styled tooltips and appear only when you pause on an item
+- The add-friend notification now looks like other notifications
+
+### Fixed
+
+- “Other maps of this song” included different songs that only shared a title
+- The storage limit dropdown in Settings didn't open
+- Long titles in List preview and Now playing were cut off or showed stray text fragments
 
 ## [0.5.3] - 2026-11-29
 
-### 追加
+### Added
 
-- 更新履歴の画面（設定 → 更新の記録）
-- 新しい版への更新後に、変更点を開けるお知らせ
+- Changelog screen (Settings → Changelog)
+- After an update, a notification that opens what's new
 
-### 変更
+### Changed
 
-- 譜面の自動収集を、自分の難易度のあとも続けるように変更（前後の★ → すべての★の Ranked・Loved → Qualified・Pending・WIP → Graveyard の人気順。★の帯ごとに偏りなく集める）
-- 新しく Ranked・Loved・Qualified になった譜面を 3 時間ごとに取得
+- Automatic map collection now continues past My level (nearby ★ → Ranked/Loved at all ★ → Qualified/Pending/WIP → Graveyard, by popularity and evenly across ★ ranges)
+- Newly Ranked, Loved and Qualified maps are fetched every 3 hours
 
 ## [0.5.2] - 2026-11-28
 
-### 追加
+### Added
 
-- GitHub Releases からの自動更新
-- osu! ログイン時に、ユーザー名と osu! のフレンドを自動で登録
+- Automatic updates from GitHub Releases
+- Logging in to osu! adds your username and osu! friends automatically
 
-### 変更
+### Changed
 
-- 共有画面で、フレンドを選んだ時点で送信するように変更
-- osu! との連携手順を「キーを貼る → ログイン」の 1 回に短縮
-- osu! で相互フレンドのユーザーから届いた共有も受け取るように変更
+- Sharing now sends as soon as you pick a friend
+- Connecting to osu! is now a single flow: paste the key, then log in
+- Shares from mutual friends on osu! are now received too
 
 ## 0.5.1 - 2026-11-28
 
-### 修正
+### Fixed
 
-- フレンドから送られた譜面やリストが、osu! の PM には届くのに Hitlist に表示されない問題を修正
+- Fixed maps and lists from friends arriving as osu! PMs but not showing up in Hitlist
 
 ## 0.5.0 - 2026-11-28
 
-### 追加
+### Added
 
-- インストーラー（exe）。ショートカットの作成と、Windows の「アプリ」からのアンインストールに対応
-- マルチ画面: 部屋の全員に合う譜面、ホストが選んだ譜面の予報、!mp コマンドのコピー
-- フレンドへの共有（譜面・ミックス・ピック、MOD 付き）。osu! の PM 経由で相手の Hitlist に届く
-- ライブラリに「フレンドから届いたもの」
-- 削除・解除の操作を「元に戻す」で取り消す機能
-- マッパーの作風の分析と、似た作風のマッパー・「○○ っぽい」譜面のミックス
+- Installer (exe) with shortcuts and uninstall from Windows “Apps”
+- Multi screen: maps that suit everyone in the room, forecasts for the host's pick, and copyable !mp commands
+- Share maps, mixes and picks (with mods) with friends, delivered to their Hitlist via osu! PM
+- “From friends” in the Library
+- Undo for deletes and removals
+- Mapper style analysis, mappers with a similar style, and mixes of maps that feel like a mapper
 
-### 変更
+### Changed
 
-- 似た配置の判定に、音取り・オブジェクトの分布・サークルとスライダーの使い分け・つなぎ・スライダーの形を追加
-- 曲調の判定を細分化
-- 右クリックメニューを整理し、共有を「共有…」に統合
-- 何もない場所の右クリックでアプリのメニューを表示し、文字が選択されないように変更
-- いい勝負のミックスで、格上のプレイヤーに普段使わない MOD を付けないように変更
-- 譜面のステータス（Ranked など）を常に表示
-- 読み込みに失敗したときに、理由と再試行のボタンを表示
+- Similar patterns now also weigh rhythm choices, object spread, circle/slider balance, transitions and slider shapes
+- Finer-grained sound detection
+- Cleaned up the right-click menu and merged sharing into “Share…”
+- Right-clicking empty space shows the app menu and no longer selects text
+- Close match mixes no longer give the stronger player mods they don't usually play
+- Map status (Ranked, etc.) is always shown
+- Failed loads now show the reason and a Retry button
 
-### 修正
+### Fixed
 
-- リストのプレビューで、曲の切り替え時にジャケットが一瞬黒くなる問題
-- 再生画面で、難易度名や BPM が切れる問題
-- 二重に起動すると、両方のサーバーが止まることがある問題
+- The cover briefly turned black when switching songs in List preview
+- Difficulty names and BPM were cut off on the player screen
+- Starting the app twice could stop both servers
 
 ## 0.4.0 - 2026-11-27
 
-### 追加
+### Added
 
-- フレンド: 順位・最近のプレイ・得意な配置・好きなアーティスト
-- 2 人用のミックス（ブレンド・いい勝負・挑戦状）
-- 年間・月間のまとめ
-- 譜面ごとの予報（FC の見込み・ミスの数・精度・崩れそうな区間）
-- osu! のユーザー名から自分の難易度を設定する機能
-- 検索の「もしかして」（日本語名と英語名の揺れなどに対応）
-- 「曲が好き」と「譜面が好き」の 2 種類の評価
-- ウォームアップのスキルセット（エイムコントロール・フィンガーコントロールを含む）
-- Qualified の譜面の表示
-- 譜面の札の手動修正
+- Friends: ranks, recent plays, strong patterns and favorite artists
+- Two-player mixes (Blend, Close match, Challenge)
+- Yearly and Monthly recaps
+- Per-map forecasts (FC chance, misses, accuracy, likely chokes)
+- Set My level from an osu! username
+- “Did you mean” in Search (handles Japanese vs. English names and more)
+- Two kinds of ratings: Like song and Like map
+- Warmup skill sets (including aim control and finger control)
+- Qualified maps are shown
+- Manual fixes for map tags
 
-### 変更
+### Changed
 
-- 検索結果を難易度単位からマップセット単位に変更
-- ウォームアップを、スキルセットごとの得意・不得意に合わせて選ぶように変更
-- ジャンル・言語を複数選択できるように変更
-- ホームとカードのデザインを見直し
+- Search results are now grouped by mapset instead of difficulty
+- Warmups are picked by your strengths and weaknesses in each skill set
+- Genres and languages allow multiple selections
+- Redesigned Home and cards
 
-### 修正
+### Fixed
 
-- ウォームアップで毎回同じ譜面が選ばれる問題
+- Warmup picked the same maps every time
 
 ## 0.3.0 - 2026-11-26
 
-### 追加
+### Added
 
-- 配布用の zip
-- マッパーとアーティストのページ（代表作のミックス・ディスコグラフィー）
-- 交互・エイムスロップ・デスストリームの札
-- pp を伸ばすミックス・弱点ミックス・ウォームアップ
-- 選んだ曲に近いテイストのミックスと、曲調別の Daily Mix
-- フォロー中のマッパー・アーティストの新着通知
-- tosu 連携（プレイの記録、得意・苦手な配置、最近の成績）
-- プレイ中の画面（サブモニター向け）
-- osu! の選曲画面で選んでいる譜面を開く機能
-- 譜面のプレビュー（ノーツの見た目の変更に対応）
+- Distributable zip
+- Mapper and artist pages (mixes of top works, discography)
+- Alt, aim slop and deathstream tags
+- pp gain mix, weakness mix and warmup
+- Mixes similar to a chosen song, and Daily Mixes by sound
+- New map alerts for followed mappers and artists
+- tosu integration (play history, strong and weak patterns, recent results)
+- Now playing screen (for a second monitor)
+- Open the map selected in osu! song select
+- Map preview (with customizable note look)
 
-### 変更
+### Changed
 
-- 所持している譜面は、ダウンロードせずにその譜面を開くように変更
-- 再生画面の演出を譜面のノーツのタイミングに合わせるように変更
+- Maps you already have open directly instead of downloading again
+- Player screen effects now sync to the map's note timing
 
 ## 0.2.0 - 2026-11-26
 
-### 追加
+### Added
 
-- ホーム・ミックス・プレイリスト
-- 譜面の詳細（似た配置・似た曲調・同じ曲の別の譜面）
-- 難易度ごとのタイプ（ジャンプ・連打・スライダー・テック・スピード）
-- osu!（stable）へのワンクリックの取り込み
-- Graveyard の譜面の表示
+- Home, mixes and playlists
+- Map details (similar patterns, similar sound, other maps of the same song)
+- Type per difficulty (jump, stream, slider, tech, speed)
+- One-click import into osu! (stable)
+- Graveyard maps are shown
 
-### 変更
+### Changed
 
-- 名前を ppRadar から Hitlist に変更
-- 画面を音楽配信アプリ風のデザインに変更
+- Renamed from ppRadar to Hitlist
+- Redesigned to look like a music streaming app
 
 ## 0.1.0 - 2026-11-26
 
-### 追加
+### Added
 
-- 新着の Ranked 譜面の一覧と、精度ごとの FC 時の pp
-- 絞り込み（マッパー・GD を含む）
-- ジャンプ譜面・連打譜面の判定
-- Pending・WIP の譜面の表示
-- 検索結果の画像化（ピック）
-- 試聴と音量の調整
+- List of newly Ranked maps with FC pp per accuracy
+- Filters (including mapper and GDs)
+- Jump and stream map detection
+- Pending and WIP maps are shown
+- Search results as images (picks)
+- Previews and volume control
 
+[0.6.0]: https://github.com/samonmcsr/hitlist/releases/tag/v0.6.0
 [0.5.3]: https://github.com/samonmcsr/hitlist/releases/tag/v0.5.3
 [0.5.2]: https://github.com/samonmcsr/hitlist/releases/tag/v0.5.2
