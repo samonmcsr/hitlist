@@ -4,6 +4,26 @@
 
 Notable changes to Hitlist. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.7.0] - 2026-11-30
+
+### Added
+
+- Rate a map right after you play it (Like map, Like song, Not for me). Anything you skip waits on the Plays page.
+- Your limits: the fastest streams, hardest jumps and highest ★ you've played cleanly, measured from your recorded plays and updated as you play
+- Edge mixes just above your limits (streams, jumps, FC wall) and a much harder Reach mix
+- The map selected in osu! now shows your FC chance, expected accuracy and pp. Hover it to see likely chokes and how it compares with your limits.
+
+### Changed
+
+- Limits now also use your osu! top 100 and plays from the last 24 hours, not just tosu recordings
+
+## [0.6.1] - 2026-11-29
+
+### Changed
+
+- Newly Ranked, Loved and Qualified maps are fetched right away when Hitlist starts and whenever you open it
+- Top Mixes now change daily (songs and the artists on each card, with at most 2 songs per artist)
+
 ## [0.6.0] - 2026-11-29
 
 ### Added
@@ -158,6 +178,8 @@ Notable changes to Hitlist. The format is based on [Keep a Changelog](https://ke
 - Search results as images (picks)
 - Previews and volume control
 
+[0.7.0]: https://github.com/samonmcsr/hitlist/releases/tag/v0.7.0
+[0.6.1]: https://github.com/samonmcsr/hitlist/releases/tag/v0.6.1
 [0.6.0]: https://github.com/samonmcsr/hitlist/releases/tag/v0.6.0
 [0.5.3]: https://github.com/samonmcsr/hitlist/releases/tag/v0.5.3
 [0.5.2]: https://github.com/samonmcsr/hitlist/releases/tag/v0.5.2

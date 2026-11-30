@@ -4,6 +4,26 @@
 
 このプロジェクトの主な変更点です。形式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に準じています。
 
+## [0.7.0] - 2026-11-30
+
+### 追加
+
+- 遊び終えた譜面を、その場で評価できるカード（譜面が好き・曲が好き・合わない）。評価しなかったものは「プレイ」のページの評価待ちに残る
+- あなたの限界: 記録したプレイから、崩さずに叩けた連打・ジャンプ・★のいちばん上を測る（遊ぶたびに測り直す）
+- 限界の少し上の「境目の譜面」（連打・ジャンプ・FC の壁）と、かなり難しい「背伸び」のミックス
+- osu! で選んでいる譜面の横に、FC の見込み・予想の精度と pp を表示。乗せると、崩れそうな所と、あなたの限界との比べも見られる
+
+### 変更
+
+- 限界を、tosu の記録に加えて osu! のトップ 100 と直近 24 時間のプレイからも測るように変更
+
+## [0.6.1] - 2026-11-29
+
+### 変更
+
+- 起動したときと画面を開いたときに、新しく Ranked・Loved・Qualified になった譜面をすぐ取りに行くように変更
+- Top Mix を日替わりに（中身の曲と、カードに出すアーティスト。同じアーティストは 1 つの Top Mix に 2 曲まで）
+
 ## [0.6.0] - 2026-11-29
 
 ### 追加
@@ -158,6 +178,8 @@
 - 検索結果の画像化（ピック）
 - 試聴と音量の調整
 
+[0.7.0]: https://github.com/samonmcsr/hitlist/releases/tag/v0.7.0
+[0.6.1]: https://github.com/samonmcsr/hitlist/releases/tag/v0.6.1
 [0.6.0]: https://github.com/samonmcsr/hitlist/releases/tag/v0.6.0
 [0.5.3]: https://github.com/samonmcsr/hitlist/releases/tag/v0.5.3
 [0.5.2]: https://github.com/samonmcsr/hitlist/releases/tag/v0.5.2
