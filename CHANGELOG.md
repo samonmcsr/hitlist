@@ -4,6 +4,48 @@
 
 Notable changes to Hitlist. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.8.0] - 2026-12-01
+
+### Added
+
+- Practice sessions: pick 30 or 60 minutes and get warm-up → edge maps → cool-down as one list (Plays → Today's practice)
+- So close: maps where 1–3 misses cost you the FC, and no-miss plays that fell short of an S
+- pp gains: your top 100 ordered by how much pp a replay would likely add now
+- Mapper fit: mappers you score better or worse on than usual, plus unplayed maps by the ones you play well
+- Fatigue watch: a reminder to take a break when your accuracy or timing drops during a long session, or when repeating one map makes you worse
+- Home now has Today's spotlight (the map closest to your taste), Today's practice cards and Mappers you like most
+- Home now has shortcut chips, a list-style shelf with Play all, and mix cards that show their first three songs
+- Drag and drop maps: drop cards or rows onto Liked, Picks or a playlist, the player bar (queue) or the download button (send to osu!). Selected rows move together. Dropped outside the app, they become osu! links.
+- Rest the cursor on a cover to hear a preview; move away to stop (can be turned off in Settings)
+- Switch difficulty right on a card: scroll or drag up/down on the ★ line (Alt+scroll anywhere on the card). Double-click to reset.
+- Multi-select list rows (Ctrl, Shift) to add to Picks, send to osu! or queue in bulk. Double-click a row to preview.
+- Adjust volume and seek with the scroll wheel. Middle-drag to grab and move shelves and the page.
+- For newcomers: an intro line on the welcome screen and a short how-it-works strip on Home (preview, rate, send to osu!)
+- Menu items and page headers now say what each page is for
+- A startup screen, and clearer guidance when the app can't connect (it retries on its own and has a Try again button)
+- Shortcuts: M to mute or unmute, Ctrl+↑/↓ for volume
+- Settings now has a section index at the top
+
+### Changed
+
+- The map page now shows BPM, AR, OD and CS in the difficulty list and the header
+- Reordered the Home shelves so map shelves and mix shelves alternate, with fewer For You tiles and a Today's practice band
+- Home quick tiles now fill 4 or 2 columns evenly, and the collection status moved to the bottom of the page
+- Regrouped For You on the Mixes page by purpose (from your taste, to improve, from your recent plays)
+- Work-in-progress (WIP) maps are no longer included in mixes and sessions
+- The rating queue now shows three maps at first (Show all expands it)
+- Clicking the current page in the menu again now scrolls back to the top
+- Long titles now wrap evenly instead of leaving a stray character on the last line
+- Moved the post-play rating card to the bottom right, and tidied disabled buttons, the empty Friends screen and received-list artwork
+
+### Fixed
+
+- New maps from some followed mappers were missing from “New from mappers you follow” and notifications when you follow 9 or more (now up to 40)
+- Playback took a while to start right after opening the app
+- The pick image dialog was squeezed into a narrow, broken layout
+- Some tags (Odd rhythm, Stacks and others) had a colored box behind them in the Type column
+- Rows in the rating queue were not left-aligned
+
 ## [0.7.0] - 2026-11-30
 
 ### Added
@@ -178,6 +220,7 @@ Notable changes to Hitlist. The format is based on [Keep a Changelog](https://ke
 - Search results as images (picks)
 - Previews and volume control
 
+[0.8.0]: https://github.com/samonmcsr/hitlist/releases/tag/v0.8.0
 [0.7.0]: https://github.com/samonmcsr/hitlist/releases/tag/v0.7.0
 [0.6.1]: https://github.com/samonmcsr/hitlist/releases/tag/v0.6.1
 [0.6.0]: https://github.com/samonmcsr/hitlist/releases/tag/v0.6.0
