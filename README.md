@@ -11,6 +11,8 @@ A desktop app for finding osu! (standard) maps the way you find songs in a music
 - Practice mixes that match your strengths and weaknesses
 - Compare with friends, share maps, and pick maps for multiplayer rooms
 - Add any map to osu! (stable / lazer) in one click
+- Use it from your phone: browse, preview, send maps to your PC, a full-screen pp counter and an osu! remote
+- Show the map you're playing in your Discord status
 
 > [!NOTE]
 > Hitlist is an unofficial fan-made app. It is not affiliated with osu! or ppy Pty Ltd.
@@ -25,7 +27,7 @@ A desktop app for finding osu! (standard) maps the way you find songs in a music
 
 - Windows 10 / 11 (64-bit)
 - osu! stable or lazer (to add maps)
-- [tosu](https://github.com/tosuapp/tosu) (optional, for play tracking)
+- [tosu](https://github.com/tosuapp/tosu) (optional, for play tracking, the phone pp counter and the Discord status)
 
 ## Install
 
@@ -70,6 +72,16 @@ Your keys are stored only in `data\config.json` on your PC and are sent nowhere 
 | Play tracking | Records plays through tosu for strength/weakness analysis and yearly/monthly recaps |
 | Friends | Their strong patterns and favorite artists, two-player mixes, and sharing maps and lists via osu! PM |
 | Multi | Maps that fit everyone in the room, `!mp` commands ready to copy |
+| Phone | Open Hitlist on a phone on the same Wi-Fi: home shelves, search with filters, map / mapper / artist pages, previews that show in the lock screen, likes and playlists, and opening a difficulty in osu! on your PC. Turn the phone sideways for a full-screen pp counter. An optional remote sends song select, start, back, retry, skip, volume and mod keys to osu! |
+| Discord status | Shows the song, difficulty and cover of the map you're playing as your Discord activity (needs tosu). No login or webhook |
+
+## Using Hitlist from your phone
+
+1. Settings → **Use from your phone** → turn it on
+2. Scan the QR code with your phone (it must be on the same Wi-Fi), and allow Hitlist on private networks if Windows asks
+3. Optional: add the page to your home screen to open it like an app
+
+The phone entrance is off by default and runs on its own port. The address contains a secret, only devices on your home network are accepted, and it turns itself off if nothing connects for a day. Controlling osu! from the phone is a separate switch; it can only send a fixed set of keys, and only while osu! is the front window.
 
 The app is available in English and Japanese (Settings → Language).
 
@@ -79,6 +91,8 @@ The app is available in English and Japanese (Settings → Language).
 - Storage has a limit (1 GB by default, adjustable); the oldest map files are removed first when it's full
 - Likes and playlists are stored in your browser's local storage
 - Hitlist only talks to the osu! API, map file sources (osu.ppy.sh and mirrors such as osu.direct), preview audio (b.ppy.sh) and GitHub (update checks)
+- The Discord status talks to the Discord app on the same PC through its local connection; nothing is posted to any channel
+- The phone page is served from your PC to your home network only, and only while it is turned on
 
 ## Troubleshooting
 
@@ -86,6 +100,8 @@ The app is available in English and Japanese (Settings → Language).
 | --- | --- |
 | A shared map doesn't show up in my friend's Hitlist | They also need to be logged in to osu! in Hitlist. It can take about a minute |
 | pp differs from the official value | pp is calculated with [rosu-pp](https://github.com/MaxOhn/rosu-pp) and can differ right after an official pp update |
+| The phone can't open the address | Check that the phone is on the same Wi-Fi and that Windows Firewall allows Hitlist on private networks |
+| Nothing shows in Discord | Discord and tosu both need to be running on the PC, and "Share my activity" must be on in Discord |
 | Hitlist won't start or stops working | Errors are logged to `%LOCALAPPDATA%\Programs\Hitlist\data\error.log` |
 
 ## Changelog

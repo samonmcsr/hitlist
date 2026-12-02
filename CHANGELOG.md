@@ -4,6 +4,37 @@
 
 Notable changes to Hitlist. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.9.0] - 2026-12-02
+
+### Added
+
+- Home now has Qualified maps you might like (soon-to-be-ranked maps whose patterns are close to your taste)
+- Watch maps: press the bell on a Pending, WIP, Graveyard or Qualified map's page to be told when its status changes or it's updated
+- Use from your phone: use Hitlist on your PC from a phone browser on the same Wi-Fi. Home shelves (new, popular, ranked soon), search (filter by status, ★, BPM, length, AR, OD, CS, genre and language), pages for maps, mappers and artists, pick a difficulty to open in osu! on your PC, like, and add to playlists (Settings → Use from your phone).
+- Phone previews: they play on through the list, and the song and cover show on the lock screen and in the iPhone Dynamic Island. Add it to your home screen to open it like an app, with an icon.
+- Control osu! from your phone: send arrows, select, back, random, retry (sent as a hold), skip, volume and mods from a remote on your phone. It follows the current scene (song select, playing, results). Only when turned on in Settings, and only while osu! is the front window.
+- Phone as a pp counter: turn your phone sideways to fill the screen with your current play (pp, accuracy, combo, misses, UR). The screen stays on while it's showing.
+- Discord status: just turn it on to show the map you're playing (song, difficulty and cover, optionally mods, accuracy and pp) as your “Playing” status (Settings → tosu)
+- Added a tosu section to Settings, so it's clear which features need tosu
+- Home now tells newcomers what tosu adds (it goes away once tosu connects)
+- Pie menu: hold the right button on a card or row and drag to pick an action from a ring around the cover (up: like song, left: like map, right: map preview, down: send to osu!; drag far down to add to a playlist; labels follow the map's state)
+- Home now has Your week (plays, time, accuracy and FCs over the last 7 days, plus your most-played map)
+- Qualified tags now show an estimate of when the map will be ranked (~N days)
+
+### Changed
+
+- Settings now shows one section at a time, picked from a list on the left, instead of one long scroll
+- Security hardening: Hitlist now checks the destination and origin of requests so other sites can't drive it. The phone entrance accepts home-network devices only, blocks repeated wrong secrets, and is rate-limited.
+- Reworked the shortcut list with keys on the left and descriptions on the right (mouse actions are split into where and what)
+- Popular maps now come from maps ranked in the last 45 days, so the shelf keeps changing
+- Shelves now show arrows when you hover their left or right edge (middle-drag panning was removed as hard to discover)
+
+### Fixed
+
+- Hover previews and scrolling on a card's ★ line sometimes did nothing
+- The send-to-osu! button in Search rows was larger than the other row buttons
+- The New shelf sometimes took a while to appear after opening (it now shows the last result first and no longer waits behind slow requests)
+
 ## [0.8.0] - 2026-12-01
 
 ### Added
@@ -220,6 +251,7 @@ Notable changes to Hitlist. The format is based on [Keep a Changelog](https://ke
 - Search results as images (picks)
 - Previews and volume control
 
+[0.9.0]: https://github.com/samonmcsr/hitlist/releases/tag/v0.9.0
 [0.8.0]: https://github.com/samonmcsr/hitlist/releases/tag/v0.8.0
 [0.7.0]: https://github.com/samonmcsr/hitlist/releases/tag/v0.7.0
 [0.6.1]: https://github.com/samonmcsr/hitlist/releases/tag/v0.6.1
