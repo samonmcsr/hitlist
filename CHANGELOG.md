@@ -4,6 +4,45 @@
 
 Notable changes to Hitlist. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.0.0] - 2026-12-08
+
+### Added
+
+- Full replay playback: watch a diagnosed replay from start to finish with the song from your osu! folder. Change the speed (0.25–2×), step frame by frame, seek, loop a section (around a miss, or Shift-drag on the timeline) and turn HD off. The cursor changes colour with the key held, and 100s, 50s, misses and slider breaks (estimated) appear where they happened. On the right: live combo, accuracy, pp so far, UR and offset, plus the osu! result (with pp if FC) and a list of misses (click to jump there). Below: a timeline with the difficulty graph (aim and speed) and miss marks, and a hit error bar at the bottom of the playfield. You can overlay the cursor of an earlier play of the same map to compare. Drop an .osr on the page or use "Open replay" to watch other players' replays too (needs the osu! API set up). Maps whose song isn't on your PC play without sound
+- Leaderboards on the map page: below the difficulty list, a table shows rank, grade, score, accuracy, combo, misses, mods and pp for the selected difficulty. Switch between Global (top 10, up to 50) and Friends (rank among friends plus global rank), and your best score with its rank is always visible. Each difficulty row shows the grade you got (SS, S, A…). Scores are stable-only, like in the game (Ranked, Loved and Qualified maps; needs the osu! API set up)
+- Open in Hitlist from the osu! site: a button for your bookmarks bar. Press it on a beatmap page on the osu! site and the same map opens in Hitlist (Settings → Open from the osu! site)
+- Playback order like Apple Music: "Play Next" in the right-click menu puts a song right after the current one, and "Play Last" puts it after the songs you added. The queue shows "Playing Next" and "Continue Playing" separately. Repeat cycles through off, all and one
+- Beat mix: when a preview moves to the next song, the two are overlapped with their beats and bar starts lined up, and the tempo is nudged closer (toggle "Beat mix" in the queue)
+- Smart playlists: save Search filters with a name and they appear in the sidebar, running again every time you open them so new maps join on their own
+- Pinning: pin playlists, smart playlists, mixes, mappers and artists in the sidebar to keep them right under Favorites
+- The Multi tab is now a console for osu! multiplayer rooms: make a room or join one by ID, change maps and mods, start (with a chosen delay) and abort, see who is ready, pass host, invite and kick, chat, and see results. Line maps up in Up next to send the next one after each game, and optionally start once everyone is ready. Any map can be sent with "Send to the multi room" or "Add to Multi's up next" in its right-click menu (osu! stable; needs your osu! IRC password)
+- Replay diagnosis: reads the replays osu! (stable) saved and describes your timing and aim habits in words and charts. Overall early or late (with an offset hint), streams versus jumps, falling behind late in long streams, left versus right key, where your hits sit on the circle, undershooting or overshooting jumps, misses by direction of movement, and a miss breakdown. Also breaks results down by note gap, song section and turn angle, and shows how they move from play to play. Missed patterns are listed as small diagrams; click one to replay that moment with your cursor movement. The replay screen has a timeline that lines up each note's correct timing with when you actually pressed, and HD replays can be viewed with HD off. Judgement follows stable's notelock, and misses caused by notelock are counted separately. Aim gets a hit-position plot for each direction, distance and turn angle. Press F2 on the osu! results screen to save a replay and its diagnosis opens automatically (Plays → Replay diagnosis)
+- Build a playlist automatically: set stars, mod, type, style, BPM, length, genre, language, ranked year, keywords and more, and Hitlist picks matching maps. Remove the ones you don't want, use "Pick again" for a different set, then save it as a playlist (Library → Auto-build)
+- Import from a music app: paste the URL of a public Spotify, YouTube or Apple Music playlist (or album), or a list of song names, and Hitlist finds a map for each song and makes a playlist (Library → From a music app; no login needed)
+- Pick from osu! with a key: press a key in osu! (stable) song select and Hitlist picks a map and moves osu! to it. Keep pressing to hop from map to map (works with or without osu!direct). Each source gets its own key (combinations with Ctrl, Alt and Shift work too; sources that share a key are pooled). Sources are Auto (within your level, favouring liked maps and avoiding ones you just played), Liked, your playlists, and four that start from the map currently selected in osu!: similar patterns, similar sound, same artist and same mapper. All of them pick from maps already in osu!. A key can also be given to search-box commands: type something like "Mita !r" or "Kumocha !p" into osu!'s search box and press the key, and Hitlist searches with those conditions (a mapper or words, status, stars, BPM and AR, plus the Search page's map type, style, pp, song genre, language and so on, and conditions osu! search does not have: !sim (patterns like the current map), !like (favours maps close to your liked ones), !weak (patterns you struggle with), !nearfc (nearly full-comboed) and !unplayed. The common ones have one or two letter forms (!s !h !x !f !u !j !st !t; @ for maps you have, + for maps you don't; numbers such as 6+ or 5-6 need no !), and repeating the same conditions is faster because the next candidates are prepared ahead) and picks a match; press it again with an empty search box to keep picking with the same conditions. Maps that are not in osu! are downloaded and handed over. Keys can also rate the map selected in osu! (like the map, like the song, not for me) or add it to a playlist, on the results screen too; maps marked "not for me" are never picked again and osu! moves on to the next one (Settings → Pick from osu! with a key)
+- You can also open the app by typing hitlist.localhost:5178 in the browser's address bar. After the first visit, typing "hitlist" is enough for it to show up in the suggestions
+
+### Changed
+
+- Easier-to-read leaderboard and grades: grade letters (SS, S, A, B, C, D) are larger and coloured like on osu!, and your own row has a line on its left
+- Faster friend leaderboard: friends already in the world top 50 are reused, and only the rest are fetched, in parallel and separately from other requests. It starts loading in the background before you press "Friends", adds players as they arrive, and remembers fetched ranks for 10 minutes
+- What's New now tracks read state per item: the dot on the left marks unread. Opening, previewing or pressing the dot marks it read, and pressing the dot again marks it unread. "Mark all as read" clears them at once (leaving the page used to mark everything read)
+- List pages (mixes, playlists, artists, mappers) now have wide "Play" and "Shuffle" buttons side by side, and the large cover art has softer corners and shadow
+- Security: updates are now installed only after their publisher signature is verified. Files with a matching name in Downloads or on the desktop are no longer used
+- Security: stricter origin checks stop other websites and other local pages from driving Hitlist. Hitlist can no longer be embedded in other sites, and what the page may load is restricted
+- Performance: pp results now redraw only the cards and rows that changed instead of the whole screen. Typing in search, likes and the playback position are lighter too
+- Performance: analysed-map records are now appended instead of being rewritten in full each time (analysis could freeze the app for seconds)
+- Rows in the Search list also got a "Later" button
+- Mapper page: after showing the list from the last visit, it now refetches in the background so new Pending and WIP maps show up (an old list could be missing new maps)
+- Copy a map's osu! website link straight from Share in the right-click menu. The map page's "…" menu and the share sheet also got a map link option
+- Easier map changes in Multi: other difficulties of the current song sit under the current map and switch with one click. Search for a map and click a difficulty to put it in the room right away. Maps in Up next can have their difficulty changed too
+- A Multi button on the map page: sends the selected difficulty straight to the room, or adds it to Up next when there is no room. "Open on the osu! website" in the right-click menu moved out of "Go to" to the top level
+- Faster start: screens you don't need at first (settings, friends, multi, plays…) now load on demand, and fonts no longer block the first paint
+
+### Fixed
+
+- Search list difficulty column: the star text no longer shifts depending on how many difficulties a set has (stars on top, color marks below)
+
 ## [0.9.0] - 2026-12-02
 
 ### Added
@@ -251,6 +290,7 @@ Notable changes to Hitlist. The format is based on [Keep a Changelog](https://ke
 - Search results as images (picks)
 - Previews and volume control
 
+[1.0.0]: https://github.com/samonmcsr/hitlist/releases/tag/v1.0.0
 [0.9.0]: https://github.com/samonmcsr/hitlist/releases/tag/v0.9.0
 [0.8.0]: https://github.com/samonmcsr/hitlist/releases/tag/v0.8.0
 [0.7.0]: https://github.com/samonmcsr/hitlist/releases/tag/v0.7.0

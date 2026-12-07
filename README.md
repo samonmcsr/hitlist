@@ -11,6 +11,7 @@ A desktop app for finding osu! (standard) maps the way you find songs in a music
 - Practice mixes that match your strengths and weaknesses
 - Compare with friends, share maps, and pick maps for multiplayer rooms
 - Add any map to osu! (stable / lazer) in one click
+- Find maps for the songs in your Spotify, YouTube or Apple Music playlists
 - Use it from your phone: browse, preview, send maps to your PC, a full-screen pp counter and an osu! remote
 - Show the map you're playing in your Discord status
 
@@ -31,7 +32,7 @@ A desktop app for finding osu! (standard) maps the way you find songs in a music
 
 ## Install
 
-1. Download `Hitlist-<version>-win-x64.exe` from [Releases](https://github.com/samonmcsr/hitlist/releases/latest)
+1. Download `Hitlist-<version>-win-x64.exe` from [Releases](https://github.com/samonmcsr/hitlist/releases/latest) (the `.sig` file next to it is only for automatic updates; you don't need it)
 2. Run it
 
 Hitlist installs to `%LOCALAPPDATA%\Programs\Hitlist` (no admin rights needed), adds shortcuts to the desktop and Start menu, and opens in your browser.
@@ -41,7 +42,7 @@ Hitlist installs to `%LOCALAPPDATA%\Programs\Hitlist` (no admin rights needed), 
 
 ### Updates
 
-New versions are downloaded from GitHub Releases automatically and applied the next time you start Hitlist. Your settings and data are kept.
+New versions are downloaded from GitHub Releases automatically and applied the next time you start Hitlist. Your settings and data are kept. Downloaded files are only run after their publisher signature (Ed25519) has been verified.
 
 ### Uninstall
 
@@ -71,7 +72,13 @@ Your keys are stored only in `data\config.json` on your PC and are sent nowhere 
 | Practice | pp mixes, weakness mixes, warmups, and a forecast for each map (FC chance, likely chokes) |
 | Play tracking | Records plays through tosu for strength/weakness analysis and yearly/monthly recaps |
 | Friends | Their strong patterns and favorite artists, two-player mixes, and sharing maps and lists via osu! PM |
-| Multi | Maps that fit everyone in the room, `!mp` commands ready to copy |
+| Multi | A console for osu! multiplayer rooms: make a room, change maps and mods, start and abort, invite and pass host, chat, and results. An auto-advancing Up next queue and maps that fit everyone (osu! stable; needs your osu! IRC password) |
+| Previews | Play Next / Play Last, repeat one or all, and beat-matched transitions between songs |
+| Library | Playlists, smart playlists (saved Search filters that refresh every time you open them), and pinning items to the top of the sidebar |
+| Leaderboards | Global and friend rankings for each difficulty on the map page, with your best score, rank and the grade you got on every difficulty |
+| Replays | Full playback of stable replays with the song (speed, frame stepping, section looping, judgement marks, difficulty graph, live pp and UR). Overlay an earlier play to compare, or drop any .osr to watch other players. Plus a diagnosis of your timing and aim habits |
+| Open from the osu! site | A bookmarks-bar button that opens the beatmap page you are viewing on the osu! site in Hitlist |
+| Import from a music app | Paste the URL of a public Spotify, YouTube or Apple Music playlist (or album), or a list of song names, and Hitlist finds a map for each song and builds a playlist. No login needed |
 | Phone | Open Hitlist on a phone on the same Wi-Fi: home shelves, search with filters, map / mapper / artist pages, previews that show in the lock screen, likes and playlists, and opening a difficulty in osu! on your PC. Turn the phone sideways for a full-screen pp counter. An optional remote sends song select, start, back, retry, skip, volume and mod keys to osu! |
 | Discord status | Shows the song, difficulty and cover of the map you're playing as your Discord activity (needs tosu). No login or webhook |
 
@@ -90,7 +97,10 @@ The app is available in English and Japanese (Settings → Language).
 - Map files and analysis results are stored in `%LOCALAPPDATA%\Programs\Hitlist\data`
 - Storage has a limit (1 GB by default, adjustable); the oldest map files are removed first when it's full
 - Likes and playlists are stored in your browser's local storage
-- Hitlist only talks to the osu! API, map file sources (osu.ppy.sh and mirrors such as osu.direct), preview audio (b.ppy.sh) and GitHub (update checks)
+- Hitlist only talks to the osu! API, map file sources (osu.ppy.sh and mirrors such as osu.direct), preview audio (b.ppy.sh), GitHub (update checks) and Google Fonts
+- Only when you use "Import from a music app", Hitlist reads the public page of the playlist you pasted (Spotify, YouTube or Apple Music). Nothing but the playlist ID is sent
+- Only when you use the multiplayer room controls, Hitlist connects to osu! IRC (irc.ppy.sh). The IRC password is stored only in `data\irc.json`
+- The Hitlist server only accepts connections from this PC (127.0.0.1), and rejects requests from other websites and being embedded in them
 - The Discord status talks to the Discord app on the same PC through its local connection; nothing is posted to any channel
 - The phone page is served from your PC to your home network only, and only while it is turned on
 
