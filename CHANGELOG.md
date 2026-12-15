@@ -4,6 +4,33 @@
 
 Notable changes to Hitlist. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.0] - 2026-12-15
+
+### Added
+
+- Daily challenge: Home shows one map a day. Everyone in the same difficulty bracket (0.5★ steps) gets the same map that day. Clear it in osu!, come back to Hitlist, and it is marked as cleared; your streak and the last-7-days dots grow. Copy result turns the result into text you can paste. It is an ordinary ranked map, so it works in stable (needs the osu! API setup)
+- You today: next to the Home greeting, your osu! rank and pp with the change since the last day you opened Hitlist (click to open your records)
+- Open Hitlist from a bookmark: bookmark the Hitlist page, and when Hitlist is not running the page tells you to start it, then opens right there in the same tab once it is running (Settings → Bookmark Hitlist)
+
+### Changed
+
+- Reworked how Your mix, Today's picks, Daily Mix and New discoveries choose maps: maps very close to the ones you like now count much more, and maps that are close to everything (patterns with little character) are discounted. The daily rotation also favours the best matches. In a test on one player's osu! records that hides part of them and tries to predict them, hidden maps landing in the top 1% went from 13% to 20%, and in the top 10% from 47% to 65%
+- Mixes build faster: Your mix took 4–9 seconds and now takes under 1 second, and the Daily Mix list went from 2 seconds to 0.1 (the first build after startup still takes a few seconds while the analysis results load). Other actions could stall for almost 2 seconds during a build; that is now under 1 second
+- Prepared ahead: the mixes you opened before are built right after startup, and for the next day too, so they appear as soon as you open Home
+- The song-mood grouping is now rebuilt in the background without blocking anything else (each rebuild used to stall for 3–5 seconds)
+- The list of analysed maps is now loaded in small pieces, removing a freeze of about a second at startup
+- Lists built from your records, such as pp gains and So close, are now remembered and appear instantly from the second time on (the first build could take about 10 seconds)
+- Tidied Home: the tosu notice and the filters each take one line, card titles stay on one line, and the spacing between shelves is even. Content that arrives late no longer pushes the shelves below it
+- The seek bar and volume slider are easier to grab, and hovering the seek bar shows the time at that position
+- The title and play button now stay at the top while you scroll a list. After selecting a row, ↑ ↓ move the selection, Shift extends it and Enter starts the preview
+- Japanese text now wraps at phrase boundaries
+- Enlarged text that was too small and made text-only links easier to click
+
+### Fixed
+
+- Fixed different artists with the same romanised name being merged into one page (for example 夏央 and nao, or 凛 and Rin). Similar artists, search suggestions and new releases from followed artists now tell them apart the same way
+- Fixed the left edge of Recommended mixes on Home being out of line with the other shelves
+
 ## [1.0.0] - 2026-12-08
 
 ### Added
@@ -290,6 +317,7 @@ Notable changes to Hitlist. The format is based on [Keep a Changelog](https://ke
 - Search results as images (picks)
 - Previews and volume control
 
+[1.2.0]: https://github.com/samonmcsr/hitlist/releases/tag/v1.2.0
 [1.0.0]: https://github.com/samonmcsr/hitlist/releases/tag/v1.0.0
 [0.9.0]: https://github.com/samonmcsr/hitlist/releases/tag/v0.9.0
 [0.8.0]: https://github.com/samonmcsr/hitlist/releases/tag/v0.8.0
